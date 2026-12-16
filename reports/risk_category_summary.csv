@@ -1,0 +1,4 @@
+Risk Category,Total_Transactions,Fraud_Count,Fraud_Percentage
+High,385,384,99.74025974025975
+Low,283261,22,0.007766688672284572
+Medium,80,67,83.75
