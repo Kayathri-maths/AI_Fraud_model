@@ -1,1 +1,9 @@
 data/
+# Generated reports
+reports/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv312/
