@@ -38,7 +38,9 @@ function App() {
 
   // Transaction details popup
   const [selectedTransaction, setSelectedTransaction] = useState(null);
-
+  const [explanation, setExplanation] = useState(null);
+  const [explanationLoading, setExplanationLoading] = useState(false);
+  const [explanationError, setExplanationError] = useState("");
   // Fetch dashboard data
   const fetchDashboardData = useCallback(async (showLoader = true) => {
     try {
@@ -74,7 +76,30 @@ function App() {
 
     return () => clearInterval(interval);
   }, [fetchDashboardData]);
+  const fetchTransactionExplanation = async (transactionId) => {
+    try {
+      setSelectedTransaction(
+        transactions.find(
+          (transaction) => transaction.transaction_id === transactionId,
+        ),
+      );
 
+      setExplanation(null);
+      setExplanationError("");
+      setExplanationLoading(true);
+
+      const response = await axios.get(
+        `${API_URL}/dashboard/transactions/${transactionId}/explanation`,
+      );
+
+      setExplanation(response.data);
+    } catch (error) {
+      console.error("Explanation API error:", error);
+      setExplanationError("Unable to load transaction explanation.");
+    } finally {
+      setExplanationLoading(false);
+    }
+  };
   // Search and filter transactions
   const filteredTransactions = useMemo(() => {
     return transactions.filter((transaction) => {
@@ -583,7 +608,11 @@ function App() {
 
                         <td className="whitespace-nowrap px-5 py-4">
                           <button
-                            onClick={() => setSelectedTransaction(transaction)}
+                            onClick={() =>
+                              fetchTransactionExplanation(
+                                transaction.transaction_id,
+                              )
+                            }
                             className="flex items-center gap-1 rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700 hover:bg-blue-100"
                           >
                             <Eye size={14} />
@@ -615,7 +644,11 @@ function App() {
       {selectedTransaction && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
-          onClick={() => setSelectedTransaction(null)}
+          onClick={() => {
+            setSelectedTransaction(null);
+            setExplanation(null);
+            setExplanationError("");
+          }}
         >
           <div
             className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl"
@@ -704,6 +737,108 @@ function App() {
                   </span>
                 </div>
               ))}
+              {/* SHAP EXPLANATION */}
+              <div className="mt-6 border-t border-slate-100 pt-5">
+                <h4 className="text-base font-bold text-slate-900">
+                  AI Risk Explanation
+                </h4>
+
+                <p className="mt-1 text-sm text-slate-500">
+                  Understand why the Random Forest model classified this
+                  transaction.
+                </p>
+
+                {explanationLoading && (
+                  <p className="mt-5 text-sm text-slate-500">
+                    Calculating SHAP feature contributions...
+                  </p>
+                )}
+
+                {explanationError && (
+                  <p className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                    {explanationError}
+                  </p>
+                )}
+
+                {explanation && (
+                  <div className="mt-5 space-y-5">
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="rounded-lg bg-blue-50 p-3">
+                        <p className="text-xs text-blue-600">Risk Score</p>
+                        <p className="mt-1 text-2xl font-bold text-blue-800">
+                          {explanation.risk_score}/100
+                        </p>
+                      </div>
+
+                      <div className="rounded-lg bg-orange-50 p-3">
+                        <p className="text-xs text-orange-600">Risk Category</p>
+                        <p className="mt-1 text-2xl font-bold text-orange-800">
+                          {explanation.risk_category}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h5 className="font-semibold text-slate-800">
+                        Top 5 SHAP Contributing Features
+                      </h5>
+
+                      <p className="mt-1 text-xs text-slate-500">
+                        Positive values push the prediction towards fraud;
+                        negative values push it away from fraud.
+                      </p>
+
+                      <div className="mt-4 space-y-4">
+                        {explanation.top_risk_factors.map((factor) => {
+                          const positive = factor.contribution >= 0;
+
+                          const barWidth = Math.min(
+                            (Math.abs(factor.contribution) * 100) / 0.4,
+                            100,
+                          );
+
+                          return (
+                            <div key={factor.feature}>
+                              <div className="mb-2 flex justify-between gap-3 text-sm">
+                                <span className="font-semibold text-slate-700">
+                                  {factor.feature}
+                                </span>
+
+                                <span
+                                  className={
+                                    positive
+                                      ? "font-medium text-red-600"
+                                      : "font-medium text-emerald-600"
+                                  }
+                                >
+                                  {factor.contribution.toFixed(5)}
+                                </span>
+                              </div>
+
+                              <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                                <div
+                                  className={`h-full rounded-full ${
+                                    positive ? "bg-red-500" : "bg-emerald-500"
+                                  }`}
+                                  style={{ width: `${barWidth}%` }}
+                                />
+                              </div>
+
+                              <p className="mt-1 text-xs text-slate-500">
+                                Feature value: {factor.feature_value.toFixed(5)}
+                                {" · "}
+                                {positive
+                                  ? "Increases fraud output"
+                                  : "Decreases fraud output"}
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="border-t border-slate-100 p-5">

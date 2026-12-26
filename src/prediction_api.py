@@ -7,7 +7,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-
+from src.shap_explanations import analyze_transaction, FEATURE_NAMES
 from src.database import get_db_connection
 
 
@@ -145,6 +145,73 @@ def dashboard_transactions():
         raise HTTPException(
             status_code=500,
             detail=f"Transaction history failed: {str(error)}",
+        )
+
+    finally:
+        connection.close()
+
+
+@app.get("/dashboard/transactions/{transaction_id}/explanation")
+def transaction_explanation(transaction_id: int):
+    connection = get_db_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT model_features
+                FROM transactions
+                WHERE id = %s;
+                """,
+                (transaction_id,),
+            )
+
+            row = cursor.fetchone()
+
+        if row is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Transaction not found.",
+            )
+
+        features = row[0]
+
+        if not features:
+            raise HTTPException(
+                status_code=400,
+                detail="Transaction features are unavailable.",
+            )
+
+        missing_features = [name for name in FEATURE_NAMES if name not in features]
+
+        if missing_features:
+            raise HTTPException(
+                status_code=400,
+                detail={
+                    "message": "Transaction has incomplete model features.",
+                    "missing_features": missing_features,
+                },
+            )
+
+        transaction = pd.DataFrame(
+            [[features[name] for name in FEATURE_NAMES]],
+            columns=FEATURE_NAMES,
+        )
+
+        explanation = analyze_transaction(
+            transaction,
+            transaction_id=str(transaction_id),
+        )
+
+        return explanation
+
+    except HTTPException:
+        raise
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Transaction explanation failed: {str(error)}",
         )
 
     finally:
