@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  --ink: #101828;  --muted: #526077;  --line: #dde3ec;  --canvas: #f4f6f9;
+  --navy: #0b1f3a; --brand: #1d4f91;  --brand-dark: #163d70; --brand-soft: #eaf1fa;
+  --risk: #b42318; --risk-soft: #fdf0ee;
+  --safe: #067647; --safe-soft: #ecf7f1;
+  --warn: #a14a06; --warn-soft: #fdf4e7;
+}
+
+body { margin: 0; background: var(--canvas); }
+#root, #root button, #root input, #root select {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+#root { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+
+/* Surfaces and text */
+#root .bg-slate-50 { background-color: var(--canvas); }
+#root .bg-slate-950 { background-color: var(--navy); }
+#root .border-slate-800 { border-color: #223a5e; }
+#root aside .text-slate-400, #root aside .text-slate-500 { color: #a9b8d0; }
+#root .text-slate-800, #root .text-slate-900 { color: var(--ink); }
+#root main .text-slate-400, #root .text-slate-500, #root .text-slate-600 { color: var(--muted); }
+#root .border-slate-100, #root .border-slate-200 { border-color: var(--line); }
+
+/* Shape and hierarchy */
+#root .rounded-xl { border-radius: 8px; }
+#root .rounded-lg { border-radius: 6px; }
+#root .rounded-2xl { border-radius: 10px; }
+#root .shadow-sm { box-shadow: 0 1px 2px rgb(16 24 40 / 0.05); }
+#root h2 { font-size: 1.625rem; letter-spacing: -0.015em; }
+#root h3.text-3xl { font-size: 1.75rem; font-weight: 600; }
+#root .font-bold { font-weight: 600; }
+#root .uppercase { text-transform: none; }
+
+/* Table */
+#root thead { background: #f8fafc; font-size: 0.8125rem; border-bottom: 1px solid var(--line); }
+#root th { font-weight: 600; }
+#root tbody tr:hover { background: var(--brand-soft); }
+
+/* Brand */
+#root .bg-blue-600 { background-color: var(--brand); color: #fff; }
+#root .bg-blue-50 { background-color: var(--brand-soft); }
+#root .text-blue-600, #root .text-blue-700, #root .text-blue-800 { color: var(--brand); }
+#root button.bg-blue-50:hover { background-color: #d7e5f6; color: var(--brand-dark); }
+#root .bg-slate-900 { background-color: var(--brand); }
+#root .bg-slate-900:hover { background-color: var(--brand-dark); }
+
+/* Meaning: red = fraud, green = legitimate, amber = rate or caution */
+#root .bg-red-50 { background-color: var(--risk-soft); }
+#root .bg-red-500 { background-color: var(--risk); }
+#root .text-red-600, #root .text-red-700 { color: var(--risk); }
+#root .bg-emerald-50 { background-color: var(--safe-soft); }
+#root .bg-emerald-500 { background-color: var(--safe); }
+#root .text-emerald-600, #root .text-emerald-700 { color: var(--safe); }
+#root aside .text-emerald-400 { color: #5fd3a0; }
+#root .bg-orange-50 { background-color: var(--warn-soft); }
+#root .text-orange-600, #root .text-orange-800 { color: var(--warn); }
+#root .recharts-sector[fill="#10b981"] { fill: var(--safe); }
+#root .recharts-sector[fill="#ef4444"] { fill: var(--risk); }
+
+/* Keyboard focus */
+#root button:focus-visible, #root input:focus-visible, #root select:focus-visible {
+  outline: 2px solid #5b93d6; outline-offset: 2px;
+}
+#root aside button:hover { color: #fff; }
