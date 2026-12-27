@@ -7,7 +7,8 @@ from scipy.stats import ks_2samp
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
-DATASET_PATH = BASE_DIR / "data" / "creditcard_cleaned.csv"
+# DATASET_PATH = BASE_DIR / "data" / "creditcard_cleaned.csv"
+DATASET_PATH = BASE_DIR / "data" / "drift_reference.csv"
 REPORT_DIR = BASE_DIR / "reports"
 
 # Monitoring configuration

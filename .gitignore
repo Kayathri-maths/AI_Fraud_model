@@ -1,4 +1,7 @@
-data/
+# Dataset files
+data/*
+!data/drift_reference.csv
+
 # Generated reports
 reports/*.csv
 
@@ -8,4 +11,5 @@ __pycache__/
 .venv/
 .venv312/
 
+# Environment variables
 .env
