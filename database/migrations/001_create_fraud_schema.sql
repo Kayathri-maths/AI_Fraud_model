@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     amount NUMERIC(15, 2) NOT NULL CHECK (amount >= 0),
     currency VARCHAR(10) DEFAULT 'INR',
     payment_method VARCHAR(50),
+    model_features JSONB NOT NULL,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 

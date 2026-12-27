@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from src.shap_explanations import analyze_transaction, FEATURE_NAMES
 from src.database import get_db_connection
-
+from src.drift_monitoring import monitor_data_drift, save_drift_report
 
 # Load the saved Random Forest model
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -332,3 +332,49 @@ def predict_transaction(request: PredictionRequest):
             status_code=500,
             detail=f"Prediction or database operation failed: {str(error)}",
         )
+
+
+@app.get("/dashboard/drift")
+def get_drift_monitoring():
+    """Monitor input feature drift using stored transactions."""
+
+    connection = None
+
+    try:
+        connection = get_db_connection()
+
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT model_features
+                FROM transactions
+                WHERE model_features IS NOT NULL
+                ORDER BY created_at DESC;
+            """)
+
+            rows = cursor.fetchall()
+
+        current_data = [row[0] for row in rows if isinstance(row[0], dict)]
+
+        current_df = pd.DataFrame(current_data, columns=FEATURE_NAMES)
+
+        report = monitor_data_drift(current_df)
+
+        report["current_samples"] = len(current_df)
+
+        report_path = save_drift_report(report)
+
+        return {
+            **report,
+            "report_saved": True,
+            "report_file": str(report_path.name),
+        }
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Drift monitoring failed: {str(error)}",
+        )
+
+    finally:
+        if connection is not None:
+            connection.close()

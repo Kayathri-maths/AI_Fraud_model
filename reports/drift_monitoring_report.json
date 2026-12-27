@@ -1,0 +1,311 @@
+{
+    "overall_status": "INSUFFICIENT_DATA",
+    "total_features": 30,
+    "monitored_features": 0,
+    "drifted_features": [],
+    "insufficient_features": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount"
+    ],
+    "feature_results": {
+        "Time": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V1": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V2": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V3": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V4": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V5": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V6": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V7": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V8": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V9": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V10": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V11": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V12": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V13": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V14": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V15": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V16": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V17": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V18": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V19": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V20": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V21": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V22": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V23": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V24": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V25": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V26": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V27": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "V28": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        },
+        "Amount": {
+            "status": "INSUFFICIENT_DATA",
+            "reference_samples": 283726,
+            "current_samples": 3,
+            "ks_statistic": null,
+            "ks_pvalue": null,
+            "psi": null,
+            "drift_detected": null
+        }
+    },
+    "current_samples": 3
+}
