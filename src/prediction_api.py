@@ -48,6 +48,11 @@ def home():
     }
 
 
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
+
 @app.get("/dashboard/summary")
 def dashboard_summary():
     connection = get_db_connection()
